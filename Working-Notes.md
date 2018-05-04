@@ -5,3 +5,18 @@
 + prismatic: move in one dimension (ex: hydraulic press)
 ## xacro features
 http://wiki.ros.org/xacro#Math_expressions
+
+## how do I control a robot in gazebo from ros?
+http://wiki.ros.org/urdf/Tutorials/Using%20a%20URDF%20in%20Gazebo
+by specifying two things: **Plugins** and **Transmissions**
+### Plugins
+To link Gazebo and ROS, we specify the plugin in the URDF, right before the closing </robot> tag:
+```xml
+<gazebo>
+  <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+    <robotNamespace>/</robotNamespace>
+  </plugin>
+</gazebo>
+```
+### Transmissions
+For every non-fixed joint, we need to specify a transmission, which tells Gazebo what to do with the joint.
