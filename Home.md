@@ -6,7 +6,7 @@ killall gzserver # remove any zombie gzserver processes
 killall gzclient # for good measure
 ```
 
-# Models
+# Model Format
 Gazebo's preferred model format is [SDF](http://sdformat.org/spec).
 ROS's preferred (and only?) robot description format is [URDF](http://wiki.ros.org/urdf). URDF must be used to set up [ros_control](http://gazebosim.org/tutorials/?tut=ros_control) with robot models.
 Gazebo supports URDF by converting it to SDF under the hood.
